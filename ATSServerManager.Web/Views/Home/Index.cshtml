@@ -1,0 +1,267 @@
+﻿@using ATSServerManager.Core.Models
+@model ATSServerManager.Web.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@Html.AntiForgeryToken()
+
+<div id="server-operation-alert" class="alert d-none" role="alert"></div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Server Dashboard</h1>
+
+        <p class="text-body-secondary mb-0">
+            Manage and monitor your ATS dedicated server.
+        </p>
+    </div>
+
+    <span class="badge text-bg-secondary" id="server-status-badge">
+        @Model.Server.Status
+    </span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between text-body-secondary">
+                    <span>Server Status</span>
+                    <i class="bi bi-server"></i>
+                </div>
+
+                <div class="fs-3 fw-semibold mt-2" id="server-status">
+                    @Model.Server.Status
+                </div>
+
+                <small class="text-body-secondary">
+                    Uptime:
+                    <span id="server-uptime">--:--:--</span>
+                </small>
+                
+                <div>
+                    <small class="text-body-secondary">
+                        Process ID:
+                        <span id="server-process-id">--</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between text-body-secondary">
+                    <span>Connected Players</span>
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div class="fs-3 fw-semibold mt-2" id="player-count">
+                    -- / --
+                </div>
+
+                <small class="text-body-secondary">
+                    Active convoy participants
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between text-body-secondary">
+                    <span>CPU Usage</span>
+                    <i class="bi bi-cpu"></i>
+                </div>
+
+                <div class="fs-3 fw-semibold mt-2" id="cpu-usage">
+                    -- %
+                </div>
+
+                <small class="text-body-secondary">
+                    Server process
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between text-body-secondary">
+                    <span>Memory Usage</span>
+                    <i class="bi bi-memory"></i>
+                </div>
+
+                <div class="fs-3 fw-semibold mt-2" id="memory-usage">
+                    -- MB
+                </div>
+
+                <small class="text-body-secondary">
+                    Process working set
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="bi bi-sliders me-2"></i>
+        Server Controls
+    </div>
+
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button class="btn btn-success" id="start-server" disabled>
+                <i class="bi bi-play-fill me-1"></i>
+                Start
+            </button>
+
+            <button class="btn btn-danger" id="stop-server" disabled>
+                <i class="bi bi-stop-fill me-1"></i>
+                Stop
+            </button>
+
+            <button class="btn btn-warning" id="restart-server" disabled>
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                Restart
+            </button>
+
+            <button class="btn btn-primary" id="update-server" disabled>
+                <i class="bi bi-download me-1"></i>
+                Update
+            </button>
+        </div>
+
+        <div class="input-group">
+            <span class="input-group-text">
+                Session Search ID
+            </span>
+
+            <input type="text" class="form-control font-monospace" id="session-search-id" value="Unavailable" readonly/>
+
+            <button class="btn btn-outline-secondary" id="copy-session-id" disabled>
+                <i class="bi bi-copy"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-8">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between">
+                <span>
+                    <i class="bi bi-terminal me-2"></i>
+                    Live Console
+                </span>
+
+                <span class="badge text-bg-secondary" id="console-status">
+                    Disconnected
+                </span>
+            </div>
+
+            <div class="card-body p-0">
+                <div id="server-console"
+                     class="server-console">
+                    <div class="text-body-secondary">
+                        Waiting for server monitoring service...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="bi bi-people me-2"></i>
+                Connected Players
+            </div>
+
+            <div class="card-body" id="connected-players">
+                <div class="text-center text-body-secondary py-5">
+                    <i class="bi bi-people fs-1"></i>
+
+                    <p class="mt-2 mb-0">
+                        Player tracking unavailable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <span>
+            <i class="bi bi-folder-check me-2"></i>
+            Server Environment
+        </span>
+
+        @if (Model.AllPathsValid)
+        {
+            <span class="badge text-bg-success">
+                All Paths Valid
+            </span>
+        }
+        else
+        {
+            <span class="badge text-bg-warning">
+                Check Configuration
+            </span>
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Path</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (ServerPathStatus path in Model.PathStatuses)
+                {
+                    <tr>
+                        <td>@path.Name</td>
+
+                        <td class="font-monospace small">
+                            @path.Path
+                        </td>
+
+                        <td>
+                            @if (path.Exists)
+                            {
+                                <span class="text-success">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-danger">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Missing
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATSServerManager.Core", "ATSServerManager.Core\ATSServerManager.Core.csproj", "{12CF5D63-F5DE-4C54-8924-324E19A0A27D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATSServerManager.Infrastructure", "ATSServerManager.Infrastructure\ATSServerManager.Infrastructure.csproj", "{11105040-1780-4914-864B-8BF146BB7EC8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATSServerManager.Web", "ATSServerManager.Web\ATSServerManager.Web.csproj", "{AEA4821A-7D59-425C-9BFE-96800753D81F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{12CF5D63-F5DE-4C54-8924-324E19A0A27D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12CF5D63-F5DE-4C54-8924-324E19A0A27D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12CF5D63-F5DE-4C54-8924-324E19A0A27D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12CF5D63-F5DE-4C54-8924-324E19A0A27D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11105040-1780-4914-864B-8BF146BB7EC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11105040-1780-4914-864B-8BF146BB7EC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11105040-1780-4914-864B-8BF146BB7EC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11105040-1780-4914-864B-8BF146BB7EC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEA4821A-7D59-425C-9BFE-96800753D81F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEA4821A-7D59-425C-9BFE-96800753D81F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEA4821A-7D59-425C-9BFE-96800753D81F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEA4821A-7D59-425C-9BFE-96800753D81F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
